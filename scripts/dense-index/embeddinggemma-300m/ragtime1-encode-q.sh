@@ -3,7 +3,7 @@
 #SBATCH --output=logs/ragtime1-enc-q.out
 #SBATCH --error=logs/ragtime1-enc-q.err
 #SBATCH --partition=gpu
-#SBATCH --gres=gpu:v100:1
+#SBATCH --gres=gpu:l40s:1
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
@@ -30,4 +30,5 @@ python pipeline/encode_st.py \
     --encode_is_query \
     --max_len 512 \
     --batch_size 128 \
+    --bf16 \
     --encode_output_path $output_dir/queries_emb.pkl
