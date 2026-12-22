@@ -20,7 +20,7 @@ MODEL_NAME=Qwen3-Embedding-0.6B
 EMB_ROOT=$HOME/scratch/ragtime1/${MODEL_NAME}
 
 CLAIM_SHARD_GROUPS=()
-for SHARD_FILE in "$EMB_ROOT"/claims_emb/claims_emb.*.pkl; do
+for SHARD_FILE in "$EMB_ROOT"/claims-old_emb/claims_emb.*.pkl; do
     CLAIM_SHARD_GROUPS+=("$SHARD_FILE")
 done
 

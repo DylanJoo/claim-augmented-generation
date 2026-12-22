@@ -19,7 +19,7 @@ MODEL_NAME=${MODEL_NAME_OR_PATH##*/}
 
 EMB_ROOT=${HOME}/scratch/ragtime1/${MODEL_NAME}
 query_dir=${EMB_ROOT}/queries_emb
-passage_dir=${EMB_ROOT}/claims_emb
+passage_dir=${EMB_ROOT}/claims-old_emb
 
 LANGS=(arb-trans eng-docs rus-trans zho-trans)
 

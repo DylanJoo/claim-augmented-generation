@@ -31,7 +31,7 @@ for LAMBDA in 0.5 0.6 0.7; do
         --topics data/ragtime2025.topics.test.jsonl \
         --run-file runs/sanity-relevant-only/base/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
         --corpus  "$HOME/scratch/ragtime1/*.processed-claims.jsonl.gz" \
-        --claim-reps "$EMB_ROOT/claims_emb/claims_emb.*.pkl" \
+        --claim-reps "$EMB_ROOT/claims-old_emb/claims_emb.*.pkl" \
         --output "$OUT" \
         --k 100 \
         --alpha ${ALPHA} \

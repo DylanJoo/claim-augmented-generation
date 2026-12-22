@@ -21,7 +21,7 @@ EMB_ROOT=$HOME/scratch/ragtime1/${MODEL_NAME}
 LANGS=(arb-trans eng-docs rus-trans zho-trans)
 CLAIM_SHARD_GROUPS=()
 for LANG in "${LANGS[@]}"; do
-    for SHARD_FILE in "$EMB_ROOT"/claims_emb/claims_emb.${LANG}-*.pkl; do
+    for SHARD_FILE in "$EMB_ROOT"/claims-old_emb/claims_emb.${LANG}-*.pkl; do
         CLAIM_SHARD_GROUPS+=("$SHARD_FILE")
     done
 done
