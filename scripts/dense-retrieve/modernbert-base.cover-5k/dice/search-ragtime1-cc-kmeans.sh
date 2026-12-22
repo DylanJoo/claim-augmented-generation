@@ -20,6 +20,8 @@ MODEL_NAME=modernbert-base.cover-5k
 EMB_ROOT=$HOME/scratch/ragtime1/${MODEL_NAME}
 BASE_RUN=runs/hybrid/run.ragtime1.hybrid-claim-rrf-doc.${MODEL_NAME}.alpha-0.8.txt
 
+# Chosen setting (final tables + runs/robustness): top20, k50, binary, alpha 0.5, lambda 0.6.
+# The loops below are the sweep it was picked from; outputs that exist are skipped.
 LABEL_MODE=binary
 for TOP_M in 20; do
 for ALPHA in 0.2 0.3 0.4 0.5 0.6 0.7;do

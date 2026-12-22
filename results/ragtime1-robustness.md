@@ -1,6 +1,10 @@
 | Run | StRecall@10 | StRecall@20 | alpha_nDCG@10 | alpha_nDCG@20 |
 | run.ragtime1.documents.Qwen3-Embedding-0.6B.all-relevant.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.7395 | 0.8295 | 0.6285 | 0.6575 |
 | run.ragtime1.documents.Qwen3-Embedding-0.6B.all-relevant.txt | 0.7412 | 0.8275 | 0.6132 | 0.6433 |
+| run.ragtime1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-lancer.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.7134 | 0.7916 | 0.6108 | 0.6329 |
+| run.ragtime1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-lancer.txt | 0.6935 | 0.7920 | 0.5643 | 0.5916 |
+| run.ragtime1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-rankgpt.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.7111 | 0.7938 | 0.5772 | 0.6043 |
+| run.ragtime1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-rankgpt.txt | 0.7063 | 0.7949 | 0.5720 | 0.6011 |
 | run.ragtime1.documents.Qwen3-Embedding-0.6B.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.6894 | 0.7732 | 0.5942 | 0.6169 |
 | run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.7395 | 0.8295 | 0.6362 | 0.6645 |
 | run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt | 0.7412 | 0.8275 | 0.6125 | 0.6419 |

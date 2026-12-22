@@ -1,6 +1,8 @@
 | Run | StRecall@10 | StRecall@20 | alpha_nDCG@10 | alpha_nDCG@20 |
 | run.neuclir1.documents.Qwen3-Embedding-0.6B.all-relevant.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.8062 | 0.8545 | 0.7132 | 0.7345 |
 | run.neuclir1.documents.Qwen3-Embedding-0.6B.all-relevant.txt | 0.7349 | 0.8427 | 0.6431 | 0.6813 |
+| run.neuclir1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-lancer.txt | 0.7468 | 0.8415 | 0.6540 | 0.6840 |
+| run.neuclir1.documents.Qwen3-Embedding-0.6B.autollmrerank-70b-rankgpt.txt | 0.7075 | 0.8076 | 0.6377 | 0.6658 |
 | run.neuclir1.documents.Qwen3-Embedding-0.6B.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.7223 | 0.7902 | 0.6342 | 0.6611 |
 | run.neuclir1.documents.Qwen3-Embedding-0.6B.relevant-only.cckmeans.top20-k50-binary.alpha-0.5.lambda-0.6.txt | 0.8062 | 0.8545 | 0.7141 | 0.7354 |
 | run.neuclir1.documents.Qwen3-Embedding-0.6B.relevant-only.txt | 0.7349 | 0.8427 | 0.6431 | 0.6805 |
