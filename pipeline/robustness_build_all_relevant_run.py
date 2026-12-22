@@ -1,20 +1,20 @@
 """
 All-relevant sanity-check run -- writes a doc-level TREC run containing
 *every* judged-relevant doc in the qrel (not just the ones a base run
-happened to retrieve, cf. pipeline/filter_relevant_run.py), each scored by
+happened to retrieve, cf. pipeline/robustness_filter_relevant_run.py), each scored by
 the dense query-doc inner product from tevatron embedding shards.
 
-Like filter_relevant_run.py this is a diagnostic, not a retrieval method:
+Like robustness_filter_relevant_run.py this is a diagnostic, not a retrieval method:
 fed to a diversity reranker as --run-file, every candidate is relevant and
 the pool is the full relevant set, so StRecall@k differences come only from
-the order the reranker picks among relevant docs. See runs/sanity-all-relevant/.
+the order the reranker picks among relevant docs. See runs/oracle/.
 
 Usage:
-    python pipeline/build_all_relevant_run.py \
+    python pipeline/robustness_build_all_relevant_run.py \
         --qrel $HOME/trec2026/data/neuclir/neuclir24-test-request.qrel \
         --query_reps $HOME/scratch/neuclir1/Qwen3-Embedding-0.6B/queries_emb/queries_emb.pkl \
         --passage_reps "$HOME/scratch/neuclir1/Qwen3-Embedding-0.6B/docs_emb/docs_emb.*.pkl" \
-        --output runs/sanity-all-relevant/base/run.neuclir1.documents.Qwen3-Embedding-0.6B.all-relevant.txt \
+        --output runs/oracle/base/run.neuclir1.documents.Qwen3-Embedding-0.6B.all-relevant.txt \
         [--threshold 1] [--tag qwen3-embed-0.6b:doc:all-relevant]
 """
 

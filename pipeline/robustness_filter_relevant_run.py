@@ -7,13 +7,13 @@ This is a diagnostic tool, not a retrieval method: feeding this filtered run
 back into a diversity reranker (run_dd.py / run_cc.py / run_cc_kmeans.py
 as --run-file) means every candidate in the pool is already relevant, so
 relevance can no longer explain differences in StRecall@k -- only the order
-the reranker chooses among relevant docs can. See runs/sanity-relevant-only/.
+the reranker chooses among relevant docs can. See runs/prime/.
 
 Usage:
-    python pipeline/filter_relevant_run.py \
+    python pipeline/robustness_filter_relevant_run.py \
         --run-file runs/run.neuclir1.documents.Qwen3-Embedding-0.6B.txt \
         --qrel $HOME/trec2026/data/neuclir/neuclir24-test-request.qrel \
-        --output runs/sanity-relevant-only/base/run.neuclir1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
+        --output runs/prime/base/run.neuclir1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
         [--threshold 1] [--tag qwen3-embed-0.6b:doc:relevant-only]
 """
 
