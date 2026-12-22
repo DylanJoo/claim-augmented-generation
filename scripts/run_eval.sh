@@ -12,7 +12,7 @@ cd ${HOME}/claim-augmented-generation/
 
 system=$1
 scope=$2
-scopes="first|cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|sanity|dice|robust-first|trecruns|setr"
+scopes="first|cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|prime|oracle|docid-order|dice|robustness|trecruns|setr"
 if [ -z "$system" ] || [ -z "$scope" ]; then
     echo "usage: $0 <neuclir1|ragtime1> <$scopes>" >&2
     exit 1
@@ -31,13 +31,21 @@ case "$scope" in
     first)
         run_glob="runs/run.${system}*.txt"
         ;;
-    cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|dice|robust-first|trecruns|setr)
+    cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|dice|robustness|trecruns|setr)
         run_glob="runs/${scope}/run.${system}*.txt"
         ;;
-    sanity)
-        # sanity check: every candidate is judged relevant, so differences isolate
-        # the reranker's ordering (see dense-retrieve/create_sanity_runs.sh)
-        run_glob="runs/sanity-relevant-only/base/run.${system}*.txt runs/sanity-relevant-only/reranked/run.${system}*.txt"
+    prime)
+        # relevant-only pool: base run filtered to qrel-relevant docs (original order kept),
+        # so differences isolate the reranker's ordering
+        run_glob="runs/prime/base/run.${system}*.txt runs/prime/reranked/run.${system}*.txt"
+        ;;
+    oracle)
+        # all-relevant pool: every qrel-relevant doc, retrieved or not
+        run_glob="runs/oracle/base/run.${system}*.txt runs/oracle/reranked/run.${system}*.txt"
+        ;;
+    docid-order)
+        # Qwen3 top-100 reordered by docid: same pool, random top-20
+        run_glob="runs/docid-order/base/run.${system}*.txt runs/docid-order/reranked/run.${system}*.txt"
         ;;
     *)
         echo "unknown scope: $scope (expected $scopes)" >&2

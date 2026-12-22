@@ -25,11 +25,11 @@ for TOP_M in 20; do
 for ALPHA in 0.4 0.5 0.6;do
 for N_CLUSTERS in 50 75 100; do
 for LAMBDA in 0.5 0.6 0.7; do
-    OUT=runs/sanity-relevant-only/reranked/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.cckmeans.top${TOP_M}-k${N_CLUSTERS}-${LABEL_MODE}.alpha-${ALPHA}.lambda-${LAMBDA}.txt
+    OUT=runs/prime/reranked/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.cckmeans.top${TOP_M}-k${N_CLUSTERS}-${LABEL_MODE}.alpha-${ALPHA}.lambda-${LAMBDA}.txt
     [ -s "$OUT" ] && { echo "skip $OUT"; continue; }
     python pipeline/run_cc_kmeans.py \
         --topics data/ragtime2025.topics.test.jsonl \
-        --run-file runs/sanity-relevant-only/base/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
+        --run-file runs/prime/base/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
         --corpus  "$HOME/scratch/ragtime1/*.processed-claims.jsonl.gz" \
         --claim-reps "$EMB_ROOT/claims-old_emb/claims_emb.*.pkl" \
         --output "$OUT" \

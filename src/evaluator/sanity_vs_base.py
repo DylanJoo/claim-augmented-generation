@@ -1,8 +1,8 @@
 """
 Does a reranked run beat its base run? -- paired significance test.
 
-Built for the relevant-only sanity check (runs/sanity-relevant-only/, see
-pipeline/filter_relevant_run.py): every doc in those pools is already judged
+Built for the relevant-only sanity check (runs/prime/, see
+pipeline/robustness_filter_relevant_run.py): every doc in those pools is already judged
 relevant, so any difference between a reranked run and the base run comes from
 the order the reranker picks, not from relevance. It works on any base/run pair
 though.
@@ -20,8 +20,8 @@ qrel) are used; each candidate is compared on the topics it shares with base.
 
 Usage (from repo root):
     python -m src.evaluator.sanity_vs_base \
-        --base runs/sanity-relevant-only/base/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
-        --runs "runs/sanity-relevant-only/reranked/run.ragtime1*.txt" \
+        --base runs/prime/base/run.ragtime1.documents.Qwen3-Embedding-0.6B.relevant-only.txt \
+        --runs "runs/prime/reranked/run.ragtime1*.txt" \
         --qrel $HOME/trec2026/data/ragtime1/ragtime25-test-request.qrel \
         [--metric alpha_nDCG@10] [--alpha 0.05] [--n-boot 10000]
 """
