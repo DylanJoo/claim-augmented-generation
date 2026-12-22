@@ -4,7 +4,7 @@
 #SBATCH --error=logs/%x.%j.err
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:l40s:4
-#SBATCH --mem-per-gpu=48G
+#SBATCH --mem=48G
 #SBATCH --cpus-per-task=16
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
@@ -16,6 +16,10 @@
 source ~/.bashrc
 initconda
 conda activate vllm
+
+# L40S nodes: NCCL peer-to-peer over PCIe hangs at vLLM init -> use NCCL's non-P2P path
+export NCCL_P2P_DISABLE=1
+export HF_HUB_OFFLINE=1
 
 cd $HOME/claim-augmented-generation
 
@@ -33,5 +37,6 @@ for BASE in modernbert-base.cover-5k Qwen3-Embedding-0.6B; do
         --corpus "$HOME/scratch/${SYSTEM}/*.processed-claims.jsonl.gz" \
         --output runs/setr/run.${SYSTEM}.${BASE}.setr-iri.txt \
         --model meta-llama/Llama-3.3-70B-Instruct \
-        --k 20
+        --k 20 \
+        --depth 100
 done

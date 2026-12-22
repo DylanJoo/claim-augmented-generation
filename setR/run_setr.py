@@ -4,9 +4,12 @@ zero-shot with an off-the-shelf LLM: the "selection_IRI" prompt
 (Information Requirement Identification) from
 https://github.com/LGAI-Research/SetR/blob/main/generate_data.py
 
-For each query: top-k first-stage docs -> one LLM call -> parse
-"### Final Selection: [i] [j] ..." -> write a TREC run with the selected docs
-first (selection order), then the rest of the first-stage run in its order.
+For each query: split the top-`depth` first-stage docs into windows of `k`
+(default 100 -> 5 windows of 20, SetR's own prompt size) -> one LLM call per
+window -> parse "### Final Selection: [i] [j] ..." -> final subset = union of
+the window selections, in window order (window 1's picks first, each in the
+LLM's order) -> TREC run: selected docs first, then the rest of the
+first-stage run in its order.
 
 Usage:
     python setR/run_setr.py \
@@ -23,7 +26,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from utils import load_topics, load_corpus, load_run  # noqa: E402
+from utils import load_topics, load_run, _resolve_files, _open_file  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Prompts copied verbatim from LGAI-Research/SetR generate_data.py
@@ -44,6 +47,21 @@ Step 1. Please list up the information requirements to answer the query.
 Step 2. for each requirement in Step 1, find the passages that has the information of the requirement.
 Step 3. Choose the passages that mostly covers clear and diverse informations to answer the query. Number of passages is unlimited. The format of final output should be '### Final Selection: [] []', e.g., ### Final Selection: [4] [2]."""
 # ---------------------------------------------------------------------------
+
+
+def load_docs(patterns, needed):
+    # like utils.load_corpus, but keeps only the docs we will show to the LLM
+    docs = {}
+    for fpath in _resolve_files(patterns):
+        with _open_file(fpath) as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                doc = json.loads(line)
+                if doc["id"] in needed:
+                    docs[doc["id"]] = {"title": (doc.get("title") or "").strip(),
+                                       "text": (doc.get("text") or "").strip()}
+    return docs
 
 
 def format_passage(i, doc, max_words):
@@ -72,7 +90,8 @@ def main():
     p.add_argument("--corpus", required=True, nargs="+")
     p.add_argument("--output", required=True)
     p.add_argument("--model", default="meta-llama/Llama-3.3-70B-Instruct")
-    p.add_argument("--k", type=int, default=20, help="candidates shown to the LLM (SetR uses 20)")
+    p.add_argument("--k", type=int, default=20, help="docs per prompt / window (SetR uses 20)")
+    p.add_argument("--depth", type=int, default=100, help="top-depth docs scanned in windows of k (100 -> 5 windows)")
     p.add_argument("--max-words", type=int, default=512, help="truncate each doc to this many words")
     p.add_argument("--max-tokens", type=int, default=4096, help="generation length (SetR uses 4096)")
     p.add_argument("--max-model-len", type=int, default=32768)
@@ -81,36 +100,50 @@ def main():
 
     topics = load_topics(args.topics)
     run = load_run(args.run_file)
-    corpus = load_corpus(args.corpus)
+    needed = {d for hits in run.values() for d, _ in hits[: args.depth]}
+    corpus = load_docs(args.corpus, needed)
 
-    qids, prompts, cands = [], [], []
+    # one prompt per (query, window)
+    jobs, prompts = [], []
     for t in topics:
         qid = str(t["qid"])
         if qid not in run:
             continue
-        docids = [d for d, _ in run[qid][: args.k]]
-        context = "\n\n\n".join(format_passage(i + 1, corpus[d], args.max_words) for i, d in enumerate(docids))
-        prompts.append(selection_IRI_prompt.format(num=len(docids), question=t["query"], context=context))
-        qids.append(qid)
-        cands.append(docids)
+        top = [d for d, _ in run[qid][: args.depth]]
+        for w in range(0, len(top), args.k):
+            docids = top[w : w + args.k]
+            context = "\n\n\n".join(format_passage(i + 1, corpus[d], args.max_words) for i, d in enumerate(docids))
+            prompts.append(selection_IRI_prompt.format(num=len(docids), question=t["query"], context=context))
+            jobs.append((qid, docids))
 
-    from llm.vllm import LLM
-    llm = LLM(args.model, temperature=0.0, max_tokens=args.max_tokens,
-              dtype="bfloat16", max_model_len=args.max_model_len)
-    outputs = llm.generate(prompts, system_message=selection_sys_prompt)
+    import torch
+    import vllm
+    llm = vllm.LLM(args.model, dtype="bfloat16", max_model_len=args.max_model_len,
+                   tensor_parallel_size=torch.cuda.device_count(), enable_prefix_caching=True,
+                   disable_custom_all_reduce=True)
+    messages = [[{"role": "system", "content": selection_sys_prompt},
+                 {"role": "user", "content": prompt}] for prompt in prompts]
+    params = vllm.SamplingParams(temperature=0.0, max_tokens=args.max_tokens)
+    outputs = [o.outputs[0].text for o in llm.chat(messages, params)]
+
+    # union of window selections, in window order
+    sels = [[docids[i - 1] for i in parse_selection(out, len(docids))] for (_, docids), out in zip(jobs, outputs)]
+    selected = {}
+    for (qid, _), sel in zip(jobs, sels):
+        selected.setdefault(qid, []).extend(sel)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
-    n_fail = 0
-    with open(args.output, "w") as fout, open(args.output + ".jsonl", "w") as fraw:
-        for qid, docids, out in zip(qids, cands, outputs):
-            sel = parse_selection(out, len(docids))
-            n_fail += not sel
-            selected = [docids[i - 1] for i in sel]
-            rest = [d for d, _ in run[qid] if d not in selected]
-            for rank, d in enumerate(selected + rest, start=1):
+    with open(args.output, "w") as fout:
+        for qid, sel in selected.items():
+            rest = [d for d, _ in run[qid] if d not in sel]
+            for rank, d in enumerate(sel + rest, start=1):
                 fout.write(f"{qid} Q0 {d} {rank} {-rank} {args.tag}\n")
-            fraw.write(json.dumps({"qid": qid, "candidates": docids, "selected": selected, "output": out}) + "\n")
-    print(f"wrote {args.output} ({len(qids)} queries, {n_fail} with no parsable selection)")
+    with open(args.output + ".jsonl", "w") as fraw:
+        for (qid, docids), sel, out in zip(jobs, sels, outputs):
+            fraw.write(json.dumps({"qid": qid, "candidates": docids, "selected": sel, "output": out}) + "\n")
+    n_fail = sum(not sel for sel in sels)
+    print(f"wrote {args.output} ({len(selected)} queries, {len(jobs)} windows, "
+          f"{n_fail} windows with no parsable selection)")
 
 
 if __name__ == "__main__":
