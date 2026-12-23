@@ -12,7 +12,7 @@ cd ${HOME}/claim-augmented-generation/
 
 system=$1
 scope=$2
-scopes="first|cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|prime|oracle|docid-order|dice|robustness|trecruns|setr"
+scopes="first|cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|relrerank-cckmeans|upperbound|prime|oracle|dice|robustness|trecruns|setr"
 if [ -z "$system" ] || [ -z "$scope" ]; then
     echo "usage: $0 <neuclir1|ragtime1> <$scopes>" >&2
     exit 1
@@ -31,7 +31,7 @@ case "$scope" in
     first)
         run_glob="runs/run.${system}*.txt"
         ;;
-    cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|dice|robustness|trecruns|setr)
+    cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|relrerank-cckmeans|upperbound|dice|robustness|trecruns|setr)
         run_glob="runs/${scope}/run.${system}*.txt"
         ;;
     prime)
@@ -42,10 +42,6 @@ case "$scope" in
     oracle)
         # all-relevant pool: every qrel-relevant doc, retrieved or not
         run_glob="runs/oracle/base/run.${system}*.txt runs/oracle/reranked/run.${system}*.txt"
-        ;;
-    docid-order)
-        # Qwen3 top-100 reordered by docid: same pool, random top-20
-        run_glob="runs/docid-order/base/run.${system}*.txt runs/docid-order/reranked/run.${system}*.txt"
         ;;
     *)
         echo "unknown scope: $scope (expected $scopes)" >&2

@@ -4,7 +4,7 @@
 #SBATCH --error=logs/neuclir1-enc-claims.err.%a
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:l40s:1
-#SBATCH --mem=64G
+#SBATCH --mem=32G
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8

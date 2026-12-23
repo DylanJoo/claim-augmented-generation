@@ -20,12 +20,14 @@ MODEL_NAME=embeddinggemma-300m
 EMB_ROOT=$HOME/scratch/ragtime1/${MODEL_NAME}
 
 CLAIM_SHARD_GROUPS=()
-for SHARD_FILE in "$EMB_ROOT"/claims_emb/claims_emb.*.pkl; do
+for SHARD_FILE in "$EMB_ROOT"/claim-dice_emb/claim-dice.*.pkl; do
     CLAIM_SHARD_GROUPS+=("$SHARD_FILE")
 done
 
-for FUSION in sum rrf; do
-for ALPHA in 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9; do
+# rrf hybrids use raw scores (--no-normalize); sum hybrids min-max the claim leg
+# (the formulas the existing runs/hybrid files were built with)
+for FUSION in rrf; do
+for ALPHA in 0.8; do
     python pipeline/run_hybrid_dense.py \
         --topics data/ragtime2025.topics.test.jsonl \
         --query-reps "$EMB_ROOT/queries_emb/queries_emb.pkl" \
@@ -36,6 +38,7 @@ for ALPHA in 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9; do
         --k-doc 1000 \
         --claim-fusion ${FUSION} \
         --alpha ${ALPHA} \
+        $( [ "$FUSION" = rrf ] && echo --no-normalize ) \
         --tag hybrid-claim-${FUSION}-doc-a${ALPHA}
 done
 done

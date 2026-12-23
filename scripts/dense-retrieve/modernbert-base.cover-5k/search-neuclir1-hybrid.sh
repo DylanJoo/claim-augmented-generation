@@ -26,6 +26,8 @@ for LANG in "${LANGS[@]}"; do
     done
 done
 
+# rrf hybrids use raw scores (--no-normalize); sum hybrids min-max the claim leg
+# (the formulas the existing runs/hybrid files were built with)
 for FUSION in sum;do
 for ALPHA in 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9; do
     python pipeline/run_hybrid_dense.py \
@@ -38,6 +40,7 @@ for ALPHA in 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9; do
         --k-doc 1000 \
         --claim-fusion ${FUSION} \
         --alpha ${ALPHA} \
+        $( [ "$FUSION" = rrf ] && echo --no-normalize ) \
         --tag hybrid-claim-${FUSION}-doc-a${ALPHA}
 done
 done

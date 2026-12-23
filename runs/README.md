@@ -40,7 +40,7 @@ runs/
 ├── claim-based-scoring/                        cc-dense / dd-dense (MMR-style) rerankers of the top-100
 ├── cckmeans/                                   cc-kmeans (cluster-coverage) reranker of the top-100
 ├── relrerank/                                  LLM relevance rerankers of the top-100
-└── sanity-relevant-only/
+└── prime/
     ├── base/                                   base runs filtered to qrel-relevant docs only
     └── reranked/                               cc-kmeans applied to those relevant-only pools
 ```
@@ -114,7 +114,7 @@ then greedily selected to maximize `L x base relevance + (1 - L) x alpha-nDCG-st
 `pipeline/run_rerank_llm.py` (APRIL `ModularReranker`) with Llama-3.3-70B-Instruct over the top-100,
 script `scripts/reranknig/<dataset>-rerank-llm.sh`. `<method>` in {`point`, `rankgpt`, `umbrela`, `lancer`}.
 
-## 7. `sanity-relevant-only/` -- oracle pool sanity check (4 + 216 files)
+## 7. `prime/` -- oracle pool sanity check (4 + 216 files)
 
 Tests whether a reranker can order an all-relevant pool better than the base ranking.
 
