@@ -31,7 +31,7 @@ python pipeline/run_cc_kmeans.py \
     --topics data/ragtime2025.topics.test.jsonl \
     --run-file runs/run.ragtime1.documents.embeddinggemma-300m.txt \
     --corpus  "$HOME/scratch/ragtime1/*.processed-claims.jsonl.gz" \
-    --claim-reps "$EMB_ROOT/claim-dice_emb/claim-dice.*.pkl" \
+    --claim-reps "$EMB_ROOT/claims-old_emb/claims_emb.*.pkl" \
     --output "$OUT" \
     --k 100 \
     --alpha ${ALPHA} \

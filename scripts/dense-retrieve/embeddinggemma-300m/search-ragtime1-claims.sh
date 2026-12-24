@@ -19,13 +19,13 @@ MODEL_NAME=${MODEL_NAME_OR_PATH##*/}
 
 EMB_ROOT=${HOME}/scratch/ragtime1/${MODEL_NAME}
 query_dir=${EMB_ROOT}/queries_emb
-passage_dir=${EMB_ROOT}/claim-dice_emb
+passage_dir=${EMB_ROOT}/claims-old_emb
 
 LANGS=(arb-trans eng-docs rus-trans zho-trans)
 
 SHARD_GROUPS=()
 for LANG in "${LANGS[@]}"; do
-    for SHARD_FILE in "$passage_dir"/claim-dice.${LANG}-*.pkl; do
+    for SHARD_FILE in "$passage_dir"/claims_emb.${LANG}-*.pkl; do
         SHARD_GROUPS+=("$SHARD_FILE")
     done
 done
