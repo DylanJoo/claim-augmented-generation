@@ -14,15 +14,16 @@ system=$1
 scope=$2
 scopes="first|cckmeans|claim-based-scoring|claims-agg|hybrid|relrerank|relrerank-cckmeans|upperbound|prime|oracle|dice|robustness|trecruns|setr"
 if [ -z "$system" ] || [ -z "$scope" ]; then
-    echo "usage: $0 <neuclir1|ragtime1> <$scopes>" >&2
+    echo "usage: $0 <neuclir1|ragtime1|crux-mds-duc04> <$scopes>" >&2
     exit 1
 fi
 
 case "$system" in
     neuclir1) qrel="$HOME/trec2026/data/neuclir/neuclir24-test-request.qrel" ;;
     ragtime1) qrel="$HOME/trec2026/data/ragtime1/ragtime25-test-request.qrel" ;;
+    crux-mds-duc04) qrel="$HOME/claim-augmented-generation/data/crux-mds-duc04.qrel" ;;
     *)
-        echo "unknown system: $system (expected neuclir1|ragtime1)" >&2
+        echo "unknown system: $system (expected neuclir1|ragtime1|crux-mds-duc04)" >&2
         exit 1
         ;;
 esac

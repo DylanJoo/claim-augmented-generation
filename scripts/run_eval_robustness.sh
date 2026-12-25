@@ -22,7 +22,8 @@ system=$1; shift
 case "$system" in
     neuclir1) qrel="$HOME/trec2026/data/neuclir/neuclir24-test-request.qrel" ;;
     ragtime1) qrel="$HOME/trec2026/data/ragtime1/ragtime25-test-request.qrel" ;;
-    *) echo "usage: $0 <neuclir1|ragtime1> [sanity_vs_base args]" >&2; exit 1 ;;
+    crux-mds-duc04) qrel="$HOME/claim-augmented-generation/data/crux-mds-duc04.qrel" ;;
+    *) echo "usage: $0 <neuclir1|ragtime1|crux-mds-duc04> [sanity_vs_base args]" >&2; exit 1 ;;
 esac
 
 # Each model's reranked runs are tested against that model's own base pool.

@@ -8,7 +8,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=2:00:00
 
-# usage: run_eval_full.sh <neuclir1|ragtime1> [extra run paths/globs ...]
+# usage: run_eval_full.sh <neuclir1|ragtime1|crux-mds-duc04> [extra run paths/globs ...]
 #
 # Evaluates the BASELINES + SELECTED lists below (in that order), plus any
 # extra paths/globs given on the command line. Entries are relative to the
@@ -18,7 +18,7 @@ cd ${HOME}/claim-augmented-generation/
 
 system=$1
 if [ -z "$system" ]; then
-    echo "usage: $0 <neuclir1|ragtime1> [extra run paths/globs ...]" >&2
+    echo "usage: $0 <neuclir1|ragtime1|crux-mds-duc04> [extra run paths/globs ...]" >&2
     exit 1
 fi
 shift
@@ -26,8 +26,9 @@ shift
 case "$system" in
     neuclir1) qrel="$HOME/trec2026/data/neuclir/neuclir24-test-request.qrel" ;;
     ragtime1) qrel="$HOME/trec2026/data/ragtime1/ragtime25-test-request.qrel" ;;
+    crux-mds-duc04) qrel="$HOME/claim-augmented-generation/data/crux-mds-duc04.qrel" ;;
     *)
-        echo "unknown system: $system (expected neuclir1|ragtime1)" >&2
+        echo "unknown system: $system (expected neuclir1|ragtime1|crux-mds-duc04)" >&2
         exit 1
         ;;
 esac
@@ -35,7 +36,6 @@ esac
 # baselines: first-stage retrievers and LLM rerankers on the dense runs
 BASELINES=(
     "runs/run.{sys}.documents.bm25.txt"
-    # "runs/run.{sys}.concat-claims.bm25.txt"
     # "runs/run.{sys}.documents.modernbert-base.cover-5k.txt"
     "runs/run.{sys}.documents.Qwen3-Embedding-0.6B.txt"
     # "runs/relrerank/run.{sys}.modernbert-base.cover-5k.autollmrerank-70b-lancer.txt"
