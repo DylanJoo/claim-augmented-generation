@@ -1,22 +1,20 @@
-#!/bin/sh
-#SBATCH --job-name=retrieve-d
+#!/bin/bash -l
+#SBATCH --job-name=ragtime1-retrieve-d
 #SBATCH --output=logs/%x.out
 #SBATCH --error=logs/%x.err
-#SBATCH --cpus-per-task=16
-#SBATCH --partition=debug
+#SBATCH --cpus-per-task=8
+#SBATCH --partition=cpu
 #SBATCH --mem=128G
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --time=0:30:00
-#SBATCH --account=project_465002532
+#SBATCH --time=04:00:00
 
-# ENV
-module use /appl/local/csc/modulefiles/
-module load pytorch/2.5
+source ~/.bashrc
+initconda
+conda activate inference
+set -e
 
 cd $HOME/claim-augmented-generation
-
-singularity exec $SIF \
 python pipeline/run_bm25.py \
     --topics data/ragtime2025.topics.test.jsonl \
     --index  $HOME/scratch/ragtime1/documents.bm25s \

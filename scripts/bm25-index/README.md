@@ -44,11 +44,9 @@ Four modes control how collection entries are turned into indexed units.
 | Script | Mode | Output index |
 |---|---|---|
 | `neuclir1-documents.sh` | Documents | `neuclir1/documents.bm25s` |
-| `neuclir1-concat-claims.sh` | Concat-claims | `neuclir1/concat-claims.bm25s` |
 | `neuclir1-claims.sh` | Claims | `neuclir1/claims.bm25s` |
 | `neuclir1-docs-and-claims.sh` | Doc-augmented | `neuclir1/docs-and-claims.bm25s` |
 | `ragtime1-documents.sh` | Documents | `ragtime1/documents.bm25s` |
-| `ragtime1-concat-claims.sh` | Concat-claims | `ragtime1/concat-claims.bm25s` |
 | `ragtime1-claims.sh` | Claims | `ragtime1/claims.bm25s` |
 | `ragtime1-docs-and-claims.sh` | Doc-augmented | `ragtime1/docs-and-claims.bm25s` |
 

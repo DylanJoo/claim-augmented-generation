@@ -24,7 +24,7 @@ run.<dataset>.<unit>.<model>[.<method>[.<hyperparams>]].txt
 ```
 
 - `<unit>`: `documents` (doc-level retrieval / reranking of doc runs), `claims` / `claims-k<K>` (claim-level
-  retrieval aggregated to docs), `concat-claims` (BM25 over each doc's claims concatenated), `hybrid-claim-doc`.
+  retrieval aggregated to docs), `hybrid-claim-doc`.
 - Hyperparameters are dot-separated `name-value` tokens (`alpha-0.5`, `lambda-0.6`).
 
 ## Layout
@@ -33,7 +33,6 @@ run.<dataset>.<unit>.<model>[.<method>[.<hyperparams>]].txt
 runs/
 ├── run.<dataset>.documents.<model>.txt         first-stage dense doc retrieval (base runs)
 ├── run.<dataset>.documents.bm25.txt            first-stage BM25 doc retrieval
-├── run.<dataset>.concat-claims.bm25.txt        BM25 over concatenated claims
 ├── claims-agg/                                 claim-level dense retrieval -> doc runs
 │   └── backup/                                 older claims-agg runs (superseded)
 ├── hybrid/                                     claim-level + doc-level score fusion
@@ -51,7 +50,6 @@ runs/
 |---|---|
 | `run.<dataset>.documents.<model>.txt` | `pipeline/run_dense.py`, `search-<dataset>-docs.sh` (k = 1000) |
 | `run.<dataset>.documents.bm25.txt` | `scripts/retrieve/<dataset>-documents.sh` |
-| `run.<dataset>.concat-claims.bm25.txt` | `scripts/retrieve/<dataset>-concat-claims.sh` (index: `concat-claims.bm25s`) |
 
 The dense `documents` runs are the **base runs** that every reranker below consumes (reranked pool = their top-100).
 
