@@ -27,6 +27,7 @@ DEFAULT_METRICS = ["alpha_nDCG@10", "alpha_nDCG@20", "StRecall@10", "StRecall@20
 QRELS = {
     "neuclir1": "~/trec2026/data/neuclir/neuclir24-test-request.qrel",
     "ragtime1": "~/trec2026/data/ragtime1/ragtime25-test-request.qrel",
+    "crux-mds-duc04": "~/claim-augmented-generation/data/crux-mds-duc04.qrel",
 }
 
 def _measures(metrics):
